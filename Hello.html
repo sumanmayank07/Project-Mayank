@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attractive CSS Cards</title>
+    <style>
+        body {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #fce3e7, #e0bbe4, #957dad);
+            font-family: 'Georgia', serif;
+            gap: 40px; /* Space between the cards */
+            padding: 40px;
+            perspective: 1500px;
+        }
+
+        .card-container {
+            width: 320px;
+            height: 500px;
+            position: relative;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 8px 15px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+
+        .card-container:hover .card {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        /* Front of the card */
+        .card-front {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: #fff;
+        }
+
+        .front-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounceIn 1.8s ease-out;
+        }
+
+        .front-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        /* Back of the card */
+        .card-back {
+            background: linear-gradient(45deg, #a1c4fd, #c2e9fb);
+            transform: rotateY(180deg);
+            color: #333;
+            justify-content: space-around;
+        }
+
+        .back-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .back-message {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            font-style: italic;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #4a4a4a;
+        }
+
+        /* Keyframe animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.1) translateY(-100px); opacity: 0; }
+            60% { transform: scale(1.2) translateY(10px); opacity: 1; }
+            100% { transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card">
+            <div class="card-face card-front">
+                <span class="front-icon">🎁</span>
+                <span class="front-text">A Little Gift!</span>
+            </div>
+            <div class="card-face card-back">
+                <img src="palak.jpeg" alt="Special Image" class="back-image">
+                <div class="back-content">
+                    <p class="back-message">
+                        You bring so much light and joy into every moment. Your kindness and laughter make my world brighter.
+                    </p>
+                    <div class="signature">- Mayank 😊</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card-container">
+        <div class="card">
+            <div class="card-face card-front">
+                <span class="front-icon">✨</span>
+                <span class="front-text">Thinking of You</span>
+            </div>
+            <div class="card-face card-back">
+                
+                <div class="back-content">
+                    <p class="back-message">
+                        Hope you're having a wonderful day. Just wanted to send some good vibes your way!
+                    </p>
+                    <div class="signature">-😊</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <div class="card-face card-front">
+                <span class="front-icon">💖</span>
+                <span class="front-text">Just for You</span>
+            </div>
+            <div class="card-face card-back">
+                <img src="palak2.jpeg" alt="Special Image" class="back-image">
+                <div class="back-content">
+                    <p class="back-message">
+                        This card is a small reminder of how much you are valued. Keep being amazing!
+                    </p>
+                    <div class="signature">- Admirer ✨</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <div class="card-face card-front">
+                <span class="front-icon">💌</span>
+                <span class="front-text">You've Got Mail!</span>
+            </div>
+            <div class="card-face card-back">
+                
+                <div class="back-content">
+                    <p class="back-message">
+                        A virtual hug and a wish for a fantastic week ahead. You've got this!
+                    </p>
+                    <div class="signature">- Someone Who Cares 🎈</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
